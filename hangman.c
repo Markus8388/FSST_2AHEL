@@ -1,10 +1,26 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+const char *image[] = {
+    " +--------+",
+    " |        |",
+    " |        O",
+    " |       / \\",
+    " |       / \\",
+    " |           ",
+    "/ \\"
+};
+
 struct HangmanWord {
     char *secret;
     char *guessed;
 };
+
+void paint(const char **image, int n) {
+    for (int i = 0; i < n; i++) {
+        printf("%s\n", image[i]);
+    }
+}
 
 int strlen(char *wort) {
     int sz = 0;
@@ -13,8 +29,7 @@ int strlen(char *wort) {
     return sz;
 }
 
-int check(struct HangmanWord *hw)
-{
+int check(struct HangmanWord *hw) {
     for (int i = 0; i < strlen(hw->secret); i++) {
         if (hw->secret[i] != hw->guessed[i]) {
             return 0;
@@ -84,12 +99,13 @@ int main() {
         .guessed = init(strlen(hw.secret), '?')
     };
     
-    const int trails = 10;
+    const int trails = 7;
     
     for (int i = 0; trails - i > 0 && !check(&hw);) {
         dump(hw.guessed);
         char c = ask();
         i += reveal(&hw, c) == 0;
+        paint(image, i);
     }
 
     free(hw.guessed);
