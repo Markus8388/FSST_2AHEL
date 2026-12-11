@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
+#include <stdlib.h>
 
 
 void print_chararray(char array[], int wordlengh){ //Funktion um arrays mit datentyp char auszugeben
@@ -8,21 +10,34 @@ void print_chararray(char array[], int wordlengh){ //Funktion um arrays mit date
     }
 } 
 
+int len(char *wort) {
+    int i = 0;
+    for (; wort[i] != '\0'; i++) {}
+    return i;
+}
 
-int main()
+int main(int argc, char* argv[])
 {
+    if (argc != 2) {
+        printf("Usage: <program> <Wort in Großbuchstaben>");
+        return 1;
+    }
+    system("cls");
     //Variablen festlegen
-    const char secret[] = "TRAMWAYMUSEUMGRAZ";
+    srand(time(NULL));
+    int random_word = (rand() % 3);
+    char *secret = argv[1];
     char guess;
     char guessed_chars[36];
-    int wordlengh = sizeof(secret) - 1;
+    int wordlengh = len(secret);
     char correct_guesses[wordlengh + 1];
     int versuche = 11;
     int hits;
     int position_guessed_chars = 0;
     int already_guessed = 0;
-
+    
     correct_guesses[wordlengh] = '\0';
+    system("cls");
 
     for (int i = 0; i < wordlengh; i++) {
         correct_guesses[i] = '_';
@@ -35,7 +50,7 @@ int main()
         hits = 0;
         printf("\nGib einen Guess ab: "); 
 
-        while ((scanf(" %c", &guess) != 1) || !((guess >= 'A')&&(guess <= 'Z'))) { //Buchstaben einlesen und prüfen ob er ok ist
+        while (scanf(" %c", &guess) != 1) { //Buchstaben einlesen und prüfen ob er ok ist
             printf("Ungueltige Eingabe, bitte erneut eingeben: ");
         }
 
@@ -45,7 +60,7 @@ int main()
                 if (guess == guessed_chars[i]){
                         already_guessed++;
                         printf("Diesen Guess hast du schon mal abgegeben, bitte guesse erneut: ");
-                        while ((scanf(" %c", &guess) != 1) || !((guess >= 'A')&&(guess <= 'Z'))) { //Buchstaben einlesen und prüfen ob er ok ist
+                        while (scanf(" %c", &guess) != 1) { //Buchstaben einlesen und prüfen ob er ok ist
                             printf("Ungueltige Eingabe, bitte erneut eingeben: ");
                         }
                     }
@@ -68,14 +83,14 @@ int main()
 
         if (hits == 0){ //Prüfen ob der Buchstabe im Wort vorkommt
             i++;
-            printf("Leider nein, noch %d Versuche", versuche - i);
+            printf("\033[33mLeider nein, noch %d Leben\033[0m", versuche - i);
         } else if (strcmp(correct_guesses, secret) == 0){ //Prüfen ob das ganze Wort erraten ist
-            printf("\nDu hast das Wort %s erraten", secret);
+            printf("\n\033[32mDu hast das Wort %s erraten\033[0m", secret);
             return 0;
         }
     }
     
-    printf("\nDu hast das Wort leider nicht erraten Es war %s", secret);
+    printf("\n\033[31mDu hast das Wort leider nicht erraten Es war %s\033[0m", secret);
     return 0;
 }
 
