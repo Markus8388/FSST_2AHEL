@@ -7,6 +7,14 @@ struct contact { // Datentyp contact mit vor-, nachnamen und emailadresse
     char email_address[50];
 };
 
+typedef enum {
+    CREATE,
+    LIST,
+    FIND,
+    DELETE,
+    EDIT,
+} Operations;
+
 void dump_contact(struct contact *c);
 
 void uebersicht() { // Eine Übersicht der Möglichkeiten wird ausgegeben
@@ -64,7 +72,7 @@ int read_command() { // Command einlesen
     while (scanf(" %d", &command) != 1 || (command < 1 || command > 5)) {
         printf("Eingabe ungültig: ");
     }
-    return command;
+    return (Operations)(command-1);
 } 
 
 void dump_contact(struct contact *c) { // Kontakt ausgeben
@@ -83,7 +91,7 @@ int main() {
         int command;
         command = read_command();
         
-        if (command == 1) {
+        if (command == CREATE) {
             struct contact new = new_contact();
             
             while (check(new, contacts, number_of_contacts) == 1) {
@@ -104,13 +112,13 @@ int main() {
                 contacts[number_of_contacts] = new;  
                 number_of_contacts++;
             }
-        } else if (command == 2) {
+        } else if (command == LIST) {
             list(number_of_contacts, contacts);
-        } else if (command == 3) {
+        } else if (command == FIND) {
             find();
-        } else if (command == 4) {
+        } else if (command == DELETE) {
             delete_contact();
-        } else if (command == 5) {
+        } else if (command == EDIT) {
             edit_contact();
         }
     }
